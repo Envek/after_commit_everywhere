@@ -38,6 +38,12 @@ appraise "activerecord-8-0" do
   gem "rspec-rails", "~> 7.1"
 end
 
+appraise "activerecord-8-1" do
+  gem "activerecord", "~> 8.1.0"
+  gem "sqlite3", "~> 2.0"
+  gem "rspec-rails", "~> 8.0"
+end
+
 appraise "activerecord-master" do
   git "https://github.com/rails/rails.git" do
     gem "rails"
