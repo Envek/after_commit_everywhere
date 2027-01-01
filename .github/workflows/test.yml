@@ -22,9 +22,11 @@ jobs:
           - ruby: '2.7'
             activerecord: '6.0'
             gemfile: 'activerecord_6_0.gemfile'
+            rubygems: '3.4.22' # installs precompiled sqlite3, its build can break on Ruby 2.7
           - ruby: '2.7'
             activerecord: '6.1'
             gemfile: 'activerecord_6_1.gemfile'
+            rubygems: '3.4.22' # installs precompiled sqlite3, its build can break on Ruby 2.7
           - ruby: '3.0'
             activerecord: '7.0'
             gemfile: 'activerecord_7_0.gemfile'
@@ -57,6 +59,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
+          rubygems: ${{ matrix.rubygems || 'default' }}
           bundler-cache: true
       - name: Run RSpec
         run: bundle exec rspec

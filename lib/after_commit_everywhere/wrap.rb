@@ -10,11 +10,11 @@ module AfterCommitEverywhere
       @locale = I18n.locale
     end
 
-    # rubocop: disable Naming/PredicateName
+    # rubocop: disable Naming/PredicatePrefix
     def has_transactional_callbacks?
       true
     end
-    # rubocop: enable Naming/PredicateName
+    # rubocop: enable Naming/PredicatePrefix
 
     def before_committed!(*)
       I18n.with_locale(@locale) { @handlers[:before_commit]&.call }
