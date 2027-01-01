@@ -2,6 +2,9 @@
 
 # `after_commit` everywhere
 
+> [!NOTE]
+> Since [Rails 7.2](https://guides.rubyonrails.org/7_2_release_notes.html) there is a built-in [`ActiveRecord.after_all_transactions_commit`](https://rubydoc.info/gems/activerecord/ActiveRecord.after_all_transactions_commit) method. If your app doesn't need `before_commit` or the `in_transaction` helper, you can remove this gem from your Gemfile.
+
 Allows to use ActiveRecord transactional callbacks **outside** of ActiveRecord models, literally everywhere in your application.
 
 Inspired by these articles:
@@ -201,6 +204,16 @@ end
 #### Does it works with transactional_test or DatabaseCleaner
 
 **Yes**.
+
+#### How to enqueue ActiveJob jobs after commit?
+
+You don't need this gem for that, use the setting built into Rails:
+
+```ruby
+class ApplicationJob < ActiveJob::Base
+  self.enqueue_after_transaction_commit = true
+end
+```
 
 ### Be aware of mental traps
 
